@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DebugType>embedded</DebugType>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <PackageId>Omega3065.BasicDisplayKitTesting</PackageId>
+        <Version>0.0.1</Version>
+        <Authors>OMEGA3065</Authors>
+        <IsPackable>true</IsPackable>
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <RepositoryUrl>https://github.com/OMEGA3065/404/</RepositoryUrl>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all"/>
+
+        <Reference Include="CommandSystem.Core" Private="false" Pack="false"/>
+        <Reference Include="Assembly-CSharp-firstpass" Private="false" Pack="false"/>
+        <Reference Include="UnityEngine.CoreModule" Private="false" Pack="false"/>
+        <Reference Include="UnityEngine.UIElementsModule" />
+        <Reference Include="UnityEngine.TextRenderingModule" />
+        <Reference Include="Northwood.SCPSL" />
+        <Reference Include="Pooling" />
+        <Reference Include="Mirror" Private="false" Pack="false"/>
+        <Reference Include="NorthwoodLib" Private="false" Pack="false"/>
+
+        <None Include="..\LICENSE" Pack="true" PackagePath=""/>
+        <None Include="..\README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Lib.Harmony" Version="2.2.2"/>
+        <PackageReference Include="Northwood.LabAPI" Version="1.1.7"/>
+    </ItemGroup>
+</Project>

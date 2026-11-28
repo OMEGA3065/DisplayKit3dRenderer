@@ -1,7 +1,6 @@
 using DisplayKit.Elements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Logger = LabApi.Features.Console.Logger;
 
 namespace DisplayKitTesting.Abstractions;
 

@@ -15,6 +15,7 @@
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all"/>
+        <PackageReference Include="SecretLabNAudio.FFmpeg" Version="2.1.2" />
 
         <Reference Include="CommandSystem.Core" Private="false" Pack="false"/>
         <Reference Include="Assembly-CSharp-firstpass" Private="false" Pack="false"/>
@@ -23,6 +24,7 @@
         <Reference Include="UnityEngine.TextRenderingModule" />
         <Reference Include="Northwood.SCPSL" />
         <Reference Include="Pooling" />
+        <Reference Include="DigitalDust" />
         <Reference Include="Mirror" Private="false" Pack="false"/>
         <Reference Include="NorthwoodLib" Private="false" Pack="false"/>
 

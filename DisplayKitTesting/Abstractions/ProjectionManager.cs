@@ -1,5 +1,4 @@
 using UnityEngine;
-using Logger = LabApi.Features.Console.Logger;
 
 namespace DisplayKitTesting.Abstractions;
 

@@ -5,8 +5,26 @@ namespace DisplayKitTesting.Abstractions;
 
 public class Camera
 {
-    public float Width => 1920;
-    public float Height => 1080;
+    public float Width
+    {
+        get;
+        set
+        {
+            PosCoefficient = GetPosCoefficient(Width, Height);
+            field = value;
+        }
+    } = 1920;
+
+    public float Height {
+        get;
+        set
+        {
+            PosCoefficient = GetPosCoefficient(Width, Height);
+            field = value;
+        }
+    } = 1080;
+
+    public float PosCoefficient { get; private set; }
 
     public event Action OnUpdate;
 
@@ -112,5 +130,13 @@ public class Camera
         CameraIsDirty = false;
 
         return rotXTransform * rotYTransform * rotZTransform * inverseTransform;
+    }
+
+    private float GetPosCoefficient(float width, float height)
+        => Width > Height ? Width / 2f : Height / 2f;
+
+    public Camera()
+    {
+        PosCoefficient = GetPosCoefficient(Width, Height);
     }
 }

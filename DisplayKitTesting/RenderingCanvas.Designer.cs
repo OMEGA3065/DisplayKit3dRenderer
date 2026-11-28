@@ -16,10 +16,14 @@ public partial class RenderingCanvas
     {
         // Canvas
         Canvas = DisplayCanvas.Create();
-        Canvas.Flex.Grow = 1f;
+        Canvas.Flex.Grow = 0f;
+        Canvas.Position.Top = new Length(50f, LengthUnit.Percent);
+        Canvas.Position.Left = new Length(50f, LengthUnit.Percent);
+        Canvas.Position.Position = Position.Absolute;
+        Canvas.Flex.Shrink = 0f;
 
         for (var i = 0; i < LineCount; i++)
-            DrawableLines[i] = new RenderedLine(CreateLine());
+            DrawableLines[i] = new RenderedLine(Camera, CreateLine());
     }
 
     private DisplayElement CreateLine()
@@ -32,9 +36,6 @@ public partial class RenderingCanvas
         element.Size.Width = Length.Pixels(100);
         element.Position.Position = Position.Absolute;
         element.Background.Color = new Color(1f, 1f, 1f, 1f);
-        element.Transform.Translate = new Translate(
-                Length.Pixels(150), Length.Pixels(150)
-            );
         element.Transform.TransformOrigin = new TransformOrigin(0, 0, 0f);
 
         return element;

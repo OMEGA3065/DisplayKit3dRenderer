@@ -5,7 +5,7 @@ using Logger = LabApi.Features.Console.Logger;
 
 namespace DisplayKitTesting.Abstractions;
 
-public class RenderedLine(DisplayElement element)
+public class RenderedLine(Camera camera, DisplayElement element)
 {
     public bool IsVisible
     {
@@ -24,9 +24,9 @@ public class RenderedLine(DisplayElement element)
         set
         {
             if (!Mathf.Approximately(value.x, field.x))
-                element.Position.Left = UnityEngine.UIElements.Length.Pixels(value.x * 50f);
+                element.Position.Left = UnityEngine.UIElements.Length.Pixels(value.x * camera.PosCoefficient);
             if (!Mathf.Approximately(value.y, field.y))
-                element.Position.Top = UnityEngine.UIElements.Length.Pixels(value.y * 50f);
+                element.Position.Top = UnityEngine.UIElements.Length.Pixels(value.y * camera.PosCoefficient);
             field = value;
         }
     }
@@ -48,7 +48,7 @@ public class RenderedLine(DisplayElement element)
         set
         {
             if (!Mathf.Approximately(value, field))
-                element.Size.Width = UnityEngine.UIElements.Length.Pixels(value * 50f);
+                element.Size.Width = UnityEngine.UIElements.Length.Pixels(value * camera.PosCoefficient);
             field = value;
         }
     }

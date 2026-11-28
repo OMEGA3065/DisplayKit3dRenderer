@@ -46,13 +46,12 @@ public class RotationTracker : MonoBehaviour
         if (_player == null) return;
         if (_camera == null || _hub.roleManager.CurrentRole is not IFpcRole fpcRole)
         {
-            Logger.Warn("Destroying component. Camera link broken.");
+            Logger.Warn("[RotTracker] Destroying component. Camera link broken.");
             Destroy(this);
             return;
         }
 
-        _camera.Rotation = Quaternion.Euler(fpcRole.FpcModule.MouseLook.CurrentVertical,
-            fpcRole.FpcModule.MouseLook.CurrentHorizontal, 0);
-        _player.SendHint($"Cam Link Rot: {_camera.Rotation.eulerAngles}");
+        _camera.Rotation = Quaternion.Euler(-fpcRole.FpcModule.MouseLook.CurrentVertical,
+            -fpcRole.FpcModule.MouseLook.CurrentHorizontal, 0);
     }
 }

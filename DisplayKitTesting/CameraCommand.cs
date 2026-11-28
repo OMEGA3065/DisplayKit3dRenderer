@@ -50,15 +50,21 @@ public class CameraCommand : ICommand
             case "linkrot":
                 linked = RotationTracker.ToggleLinked(player);
                 response = linked
-                    ? "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera link <color=green>established</color>."
-                    : "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera link <color=red>destroyed</color>.";
+                    ? "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera <b><color=blue>Rotation</color></b> link <color=green>established</color>."
+                    : "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera <b><color=blue>Rotation</color></b> link <color=red>destroyed</color>.";
+                break;
+            case "linkpos":
+                linked = PositionTracker.ToggleLinked(player);
+                response = linked
+                    ? "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera <b><color=blue>Position</color></b> link <color=green>established</color>."
+                    : "<color=yellow>Virtual</color> ⇄ <color=#a0a0a0>Real</color> Camera <b><color=blue>Position</color></b> link <color=red>destroyed</color>.";
                 break;
             default:
                 response = "Unknown option";
                 return false;
         }
 
-        RenderingCanvas.Start(player, "");
+        canvas.RedrawFrame();
 
         return true;
     }

@@ -17,7 +17,6 @@ public partial class RenderingCanvas
         // Canvas
         Canvas = DisplayCanvas.Create();
         Canvas.Flex.Grow = 1f;
-        Canvas.
 
         for (var i = 0; i < LineCount; i++)
             DrawableLines[i] = new RenderedLine(CreateLine());

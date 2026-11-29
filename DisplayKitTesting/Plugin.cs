@@ -1,4 +1,5 @@
 using LabApi.Features;
+using LabApi.Features.Console;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Plugins.Enums;
 
@@ -28,6 +29,7 @@ public class DisplayKitTestingPlugin : Plugin<Config>
 
     public override void Enable()
     {
+        Logger.Warn($"BaseDir: {AppContext.BaseDirectory}");
         RenderingCanvas.Init();
         // _harmony = new Harmony("omega3065.DisplayKitTesting");
         // _harmony.PatchAll();

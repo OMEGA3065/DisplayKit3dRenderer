@@ -36,7 +36,7 @@ public partial class VideoCanvas
             {
                 DrawablePixels[i, j] = new RenderedPixel(Canvas, new Vector2(
                         (i - HalfWidth), (j - HalfHeight)
-                    ));
+                    ) * Coefficient, Coefficient);
             }
         }
     }

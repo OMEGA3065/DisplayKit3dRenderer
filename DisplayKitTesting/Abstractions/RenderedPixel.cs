@@ -5,14 +5,14 @@ using Logger = LabApi.Features.Console.Logger;
 
 namespace DisplayKitTesting.Abstractions;
 
-public class RenderedPixel
+public class RenderedPixel : DeadPixel
 {
     private DisplayCanvas _canvas;
     private DisplayElement _element;
 
     private Vector2 _pos;
 
-    public Color Color
+    public override Color Color
     {
         get;
         set
@@ -23,7 +23,7 @@ public class RenderedPixel
         }
     }
 
-    public RenderedPixel(DisplayCanvas canvas, Vector2 pos)
+    public RenderedPixel(DisplayCanvas canvas, Vector2 pos, float coefficient)
     {
         _canvas = canvas;
         _pos = pos;
@@ -32,11 +32,11 @@ public class RenderedPixel
         _element.Display.Display = DisplayStyle.Flex;
         _element.Flex.Grow = 0f;
         _element.Flex.Shrink = 0f;
-        _element.Size.Width = VideoCanvas.Coefficient;
-        _element.Size.Height = VideoCanvas.Coefficient;
+        _element.Size.Width = coefficient;
+        _element.Size.Height = coefficient;
         _element.Position.Position = Position.Absolute;
-        _element.Position.Left = _pos.x * VideoCanvas.Coefficient;
-        _element.Position.Top = _pos.y * VideoCanvas.Coefficient;
+        _element.Position.Left = _pos.x;
+        _element.Position.Top = _pos.y;
         _element.Background.Color = Color.black;
     }
 }

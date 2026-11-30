@@ -27,6 +27,13 @@ public class DoomCommand : ICommand
                 return false;
             }
 
+            if (arguments[0] == "link")
+            {
+                var newState = DoomTracker.ToggleLinked(player);
+                response = $"WASD link = {(newState ? "enabled" : "disabled")}";
+                return true;
+            }
+
             if (!Enum.TryParse<PrboomLoader.InputDeviceId>(arguments[0], true, out var id))
             {
                 response = $"Invalid input device id. See: [{string.Join(", ", Enum.GetNames(typeof(PrboomLoader.InputDeviceId)))}]";

@@ -16,6 +16,8 @@ public partial class DoomCanvas
     private Player _owner;
     private static readonly Dictionary<Player, DoomCanvas> CanvasMap = [];
 
+    public event Action PollInputEvent;
+
     private DoomCanvas(Player player)
     {
         _owner = player;
@@ -57,11 +59,28 @@ public partial class DoomCanvas
 
     public void ActivateButton(InputDeviceId id)
     {
-        if (!activeButtons.Add(id)) return;
-        Timing.CallDelayed(0.1f, () => activeButtons.Remove(id));
+        if (!EnableButton(id)) return;
+        Timing.CallDelayed(0.1f, () => DisableButton(id));
     }
 
-    private HashSet<InputDeviceId> activeButtons = [];
+    public bool SetButton(InputDeviceId id, bool state)
+        => state ? EnableButton(id) : DisableButton(id);
+
+    public bool EnableButton(InputDeviceId id)
+        => activeButtons.TryAdd(id, Timing.CallDelayed(0.1f,
+            () => activeButtons.Remove(id)));
+
+    public bool DisableButton(InputDeviceId id)
+    {
+        if (!activeButtons.TryGetValue(id, out var coroutineHandle))
+            return false;
+        if (coroutineHandle.IsValid)
+            return false;
+
+        return activeButtons.Remove(id);
+    }
+
+    private Dictionary<InputDeviceId, CoroutineHandle> activeButtons = [];
 
     private Color32[,] buffer = new Color32[WidthPixels, HeightPixels];
     private bool skipFrames = true;
@@ -90,16 +109,18 @@ public partial class DoomCanvas
                     ].Color = buffer[w, h];
                 }
             }
-            yield return Timing.WaitForOneFrame;
-            yield return Timing.WaitForOneFrame;
+            yield return Timing.WaitForSeconds(0.1f);
         }
     }
 
     private async Task FrameUpdateLoop()
     {
         Loader.Init(ProcessFrame,
-            () => {},
-            id => (short)(activeButtons.Contains(id) ? 1 : 0)
+            () =>
+            {
+                PollInputEvent?.Invoke();
+            },
+            id => (short)(activeButtons.ContainsKey(id) ? 1 : 0)
             );
 
         while (true)
